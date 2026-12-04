@@ -1,6 +1,3 @@
-/* shop.h - заголовочный файл.
- * Здесь структуры и объявления функций. */
-
 #ifndef SHOP_H
 #define SHOP_H
 
@@ -15,7 +12,6 @@ typedef struct product {
     int quantity;
 } product;
 
-/* Динамический массив товаров */
 typedef struct list {
     product* items;
     int n;
