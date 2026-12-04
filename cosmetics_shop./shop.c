@@ -1,11 +1,9 @@
-/* shop.c - реализация функций, объявленных в shop.h */
+// shop.c - реализация функций из shop.h
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "shop.h"
-
-/* ================= РАБОТА С ДИНАМИЧЕСКИМ МАССИВОМ ================= */
 
 void initList(list* shop) {
     shop->items = NULL;
@@ -13,7 +11,7 @@ void initList(list* shop) {
     shop->capacity = 0;
 }
 
-/* Добавляем товар в динамический массив */
+//dinammasiv
 void pushList(list* shop, product data) {
     if (shop->n == shop->capacity) {
         int newCapacity;
@@ -26,7 +24,7 @@ void pushList(list* shop, product data) {
         product* temp = (product*)realloc(shop->items, newCapacity * sizeof(product));
 
         if (!temp) {
-            printf("Ошибка: не хватает памяти.\n");
+            printf("Не хватает памяти.\n");
             return;
         }
 
@@ -68,9 +66,6 @@ void clearList(list* shop) {
     shop->capacity = 0;
 }
 
-/* ================= РАБОТА С ФАЙЛОМ ================= */
-/* Формат: название;бренд;год;цена;количество */
-
 int loadList(list* shop, const char* filename) {
     FILE* f = fopen(filename, "r");
     if (!f) {
@@ -110,8 +105,6 @@ int saveList(list* shop, const char* filename) {
     return 1;
 }
 
-/* ================= ВЫВОД И ПОИСК ================= */
-
 void printProduct(product* p, int number) {
     printf("%d. \"%s\", бренд %s, годен до %d, %.2f руб., %d шт.\n",
            number, p->name, p->brand, p->expiry_year, p->price, p->quantity);
@@ -130,7 +123,6 @@ void printList(list* shop) {
     }
 }
 
-/* Поиск 1: бренд содержит введённый текст */
 void searchBrand(list* shop, const char* text) {
     int found = 0;
 
@@ -144,7 +136,6 @@ void searchBrand(list* shop, const char* text) {
     if (found == 0) printf("Ничего не найдено.\n");
 }
 
-/* Поиск 2: цена в диапазоне [min; max] */
 void searchPrice(list* shop, double min, double max) {
     int found = 0;
 
@@ -158,8 +149,6 @@ void searchPrice(list* shop, double min, double max) {
     if (found == 0) printf("Ничего не найдено.\n");
 }
 
-/* ================= ВВОД ОТ ПОЛЬЗОВАТЕЛЯ ================= */
-
 void readLine(const char* prompt, char* buf, int size) {
     printf("%s", prompt);
     if (!fgets(buf, size, stdin)) {
@@ -169,7 +158,6 @@ void readLine(const char* prompt, char* buf, int size) {
 
     buf[strcspn(buf, "\n")] = '\0';
 
-    /* ';' - разделитель в файле, поэтому заменяем его на запятую */
     for (int i = 0; buf[i] != '\0'; i++) {
         if (buf[i] == ';') buf[i] = ',';
     }
@@ -182,7 +170,7 @@ int readInt(const char* prompt) {
     while (1) {
         readLine(prompt, line, sizeof(line));
         if (sscanf(line, "%d", &value) == 1) return value;
-        printf("Ошибка: нужно ввести целое число.\n");
+        printf("Нужно ввести целое число.\n");
     }
 }
 
@@ -193,7 +181,7 @@ double readDouble(const char* prompt) {
     while (1) {
         readLine(prompt, line, sizeof(line));
         if (sscanf(line, "%lf", &value) == 1) return value;
-        printf("Ошибка: нужно ввести число.\n");
+        printf("Нужно ввести число.\n");
     }
 }
 
@@ -204,7 +192,6 @@ product readProduct(void) {
     return p;
 }
 
-/* Спрашиваем все поля и записываем их в товар */
 void editProduct(product* p) {
     readLine("Название: ", p->name, NAME_LEN);
     readLine("Бренд: ", p->brand, BRAND_LEN);

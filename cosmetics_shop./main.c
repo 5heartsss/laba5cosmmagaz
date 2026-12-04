@@ -8,7 +8,7 @@
 #define DB_FILE "products.txt"
 
 static void showMenu(void) {
-    printf("\n===== МАГАЗИН КОСМЕТИКИ =====\n");
+    printf("\nМагазин косметики\n");
     printf("1. Вывести все товары\n");
     printf("2. Поиск по бренду\n");
     printf("3. Поиск по цене\n");
@@ -30,7 +30,7 @@ int main(void) {
     if (loadList(&shop, DB_FILE)) {
         printf("Загружено товаров: %d\n", shop.n);
     } else {
-        printf("Файл не найдеy(пустая база).\n", DB_FILE);
+        printf("Файл не найден(пустая база).\n", DB_FILE);
     }
 
     int running = 1;
