@@ -118,7 +118,7 @@ int loadList(list* shop, const char* filename) {
 }
 
 int saveList(list* shop, const char* filename) {
-    FILE* f = fopen(filename, "w");   /* "w" - файл перезаписывается */
+    FILE* f = fopen(filename, "w");   
     if (!f) {
         return 0;
     }
@@ -132,8 +132,6 @@ int saveList(list* shop, const char* filename) {
     return 1;
 }
 
-/* ================= ВЫВОД И ПОИСК ================= */
-
 void printProduct(product* p, int number) {
     printf("%d. \"%s\", бренд %s, годен до %d, %.2f руб., %d шт.\n",
            number, p->name, p->brand, p->expiry_year, p->price, p->quantity);
@@ -146,7 +144,7 @@ void printList(list* shop) {
     }
     printf("\n--- Список товаров ---\n");
     product* current = shop->first;
-    int number = 1;                 /* людям удобнее нумерация с 1 */
+    int number = 1;                 
     while (current) {
         printProduct(current, number);
         current = current->next;
@@ -154,12 +152,11 @@ void printList(list* shop) {
     }
 }
 
-/* Поиск 1: бренд содержит введённый текст */
 void searchBrand(list* shop, const char* text) {
     int found = 0, number = 1;
     product* current = shop->first;
     while (current) {
-        if (strstr(current->brand, text)) {     /* strstr - ищет подстроку */
+        if (strstr(current->brand, text)) {     
             printProduct(current, number);
             found++;
         }
@@ -169,7 +166,6 @@ void searchBrand(list* shop, const char* text) {
     if (found == 0) printf("Ничего не найдено.\n");
 }
 
-/* Поиск 2: цена в диапазоне [min; max] */
 void searchPrice(list* shop, double min, double max) {
     int found = 0, number = 1;
     product* current = shop->first;
@@ -184,16 +180,13 @@ void searchPrice(list* shop, double min, double max) {
     if (found == 0) printf("Ничего не найдено.\n");
 }
 
-/* ================= ВВОД ОТ ПОЛЬЗОВАТЕЛЯ ================= */
-
 void readLine(const char* prompt, char* buf, int size) {
     printf("%s", prompt);
     if (!fgets(buf, size, stdin)) {
         buf[0] = '\0';
         return;
     }
-    buf[strcspn(buf, "\n")] = '\0';     /* убираем символ Enter в конце */
-    /* ';' - разделитель в файле, поэтому заменяем его на запятую */
+    buf[strcspn(buf, "\n")] = '\0';     
     for (int i = 0; buf[i] != '\0'; i++) {
         if (buf[i] == ';') buf[i] = ',';
     }
@@ -202,10 +195,10 @@ void readLine(const char* prompt, char* buf, int size) {
 int readInt(const char* prompt) {
     char line[64];
     int value;
-    while (1) {     /* повторяем, пока не введут число */
+    while (1) {
         readLine(prompt, line, sizeof(line));
         if (sscanf(line, "%d", &value) == 1) return value;
-        printf("Ошибка: нужно ввести целое число.\n");
+        printf("Введи целое число.\n");
     }
 }
 
@@ -215,7 +208,7 @@ double readDouble(const char* prompt) {
     while (1) {
         readLine(prompt, line, sizeof(line));
         if (sscanf(line, "%lf", &value) == 1) return value;
-        printf("Ошибка: нужно ввести число.\n");
+        printf("Введи число.\n");
     }
 }
 
@@ -226,8 +219,6 @@ product readProduct(void) {
     return p;
 }
 
-/* Спрашиваем все поля и записываем их в товар.
- * Поле next не трогаем, иначе потеряем связь со следующим элементом! */
 void editProduct(product* p) {
     readLine("Название: ", p->name, NAME_LEN);
     readLine("Бренд: ", p->brand, BRAND_LEN);
